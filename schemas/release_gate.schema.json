@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReleaseGateVerdict",
+  "type": "object",
+  "required": [
+    "verdict",
+    "score",
+    "min_gate_score",
+    "critical_count",
+    "major_count",
+    "minor_count",
+    "block_merge",
+    "summary"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "min_gate_score": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 100
+    },
+    "critical_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "major_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "minor_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "block_merge": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "live_codex_verdict": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PASS",
+        "FAIL",
+        null
+      ]
+    }
+  },
+  "additionalProperties": false
+}

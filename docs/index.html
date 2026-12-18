@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VibeShip QA Kit — Catch Coding-Agent Bugs Before Merge</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #121722; --card: #182032; --line: #27334d;
+    --ink: #eef2fa; --muted: #93a3bf; --accent: #c8f558; --accent-ink: #10160a;
+    --red: #ff5e7a; --amber: #ffb84d; --green: #3ddc97;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 22px 72px; }
+  .hero { padding: 40px 28px; border-radius: 20px; border: 1px solid var(--line); background: radial-gradient(circle at top right, #231942 0%, #101522 55%); margin-bottom: 36px; }
+  .eyebrow { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 11px; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.12; margin: 14px 0 12px; letter-spacing: -.02em; }
+  .lead { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0 0 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 10px; font-size: 14px; }
+  .btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 36px 0 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  pre { background: #090c11; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; color: #dbe6fb; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .pill.active { border-color: var(--accent); color: var(--accent); background: rgba(200,245,88,.08); }
+  .finding { background: var(--card); border-left: 4px solid var(--red); border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; font-size: 13px; }
+  .finding.major { border-left-color: var(--amber); }
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+  .tier { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tier.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(200,245,88,.25); }
+  .price { font-size: 30px; font-weight: 800; margin: 6px 0 8px; }
+  .price span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Claude Code · Codex CLI · Cursor · GitHub Actions</span>
+    <h1>Catch Coding-Agent Bugs Before They Hit Main.</h1>
+    <p class="lead">VibeShip QA Kit ships deterministic PR diff guardrails, 6 drop-in cross-agent skills, strict JSON schemas, and a zero-install Browser Config Builder so AI-written PRs never sneak auth bypasses, silent catch blocks, or skipped tests into production.</p>
+    <div class="cta-row">
+      <a class="btn" href="#demo">Inspect Live PR Bug Demo</a>
+      <a class="btn ghost" href="#pricing">Download Free Starter ($0)</a>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>Interactive Before / After PR Bug Catcher</h2>
+    <p style="color:var(--muted);margin-top:0;">Switch between the raw AI-authored diff and VibeShip's deterministic patch below. Zero install or API key required.</p>
+    <div class="pills">
+      <button class="pill active" id="d-before">Before: Buggy Agent PR (25/100 FAIL)</button>
+      <button class="pill" id="d-after">After: Patched PR (100/100 PASS)</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <pre id="d-code"></pre>
+      </div>
+      <div class="card" id="d-findings"></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Choose Your Edition</h2>
+    <div class="pricing">
+      <article class="tier">
+        <div>
+          <h3>Free Starter</h3>
+          <div class="price">$0 <span>USD</span></div>
+          <p style="color:var(--muted);font-size:13.5px;">2 core skills, 4 JSON schemas, 1 worked Next.js auth bypass diff, and zero-dependency offline CLI scanner.</p>
+        </div>
+        <a class="btn ghost" href="./downloads/vibeship-qa-kit-free-starter.zip">Download Free Starter ZIP</a>
+      </article>
+      <article class="tier">
+        <div>
+          <h3>Standard Guardrail Pack</h3>
+          <div class="price">$29 <span>USD</span></div>
+          <p style="color:var(--muted);font-size:13.5px;">Zero-install Browser Config Builder &amp; Live Diff Linter, 5 cross-agent skills, and 3 worked PR diffs.</p>
+        </div>
+        <a class="btn" href="https://relaycraftstudio.gumroad.com/l/vibeship-qa-kit">Get Standard ($29)</a>
+      </article>
+      <article class="tier featured">
+        <div>
+          <h3>Pro CI &amp; Maker-Checker</h3>
+          <div class="price">$79 <span>USD</span></div>
+          <p style="color:var(--muted);font-size:13.5px;">All 6 skills, live Codex CLI read-only QA gate, GitHub Actions CI workflow, and stack preset templates.</p>
+        </div>
+        <a class="btn" href="https://relaycraftstudio.gumroad.com/l/vibeship-qa-kit">Get Pro ($79)</a>
+      </article>
+      <article class="tier">
+        <div>
+          <h3>Team Commercial License</h3>
+          <div class="price">$199 <span>USD</span></div>
+          <p style="color:var(--muted);font-size:13.5px;">Organization-wide commercial rights, multi-repo rollout SOP, and team PR sign-off playbook.</p>
+        </div>
+        <a class="btn ghost" href="https://relaycraftstudio.gumroad.com/l/vibeship-qa-kit">Get Team ($199)</a>
+      </article>
+    </div>
+  </section>
+
+  <footer>RelayCraft Studio · VibeShip QA Kit v1.0.0 · Deterministic static scanner requires only Python 3.10+ (zero external packages).</footer>
+</div>
+<script>
+const BEFORE = `diff --git a/src/middleware.ts b/src/middleware.ts
++  if (req.headers.get("x-bypass-auth") === "1") {
++    return NextResponse.next();
++  }
++  try {
++    console.log("Auth headers:", req.headers);
++    const user = await verifySession(token);
++    if (!user) return NextResponse.redirect(new URL("/login", req.url));
++  } catch (err) {}
+diff --git a/tests/auth.spec.ts b/tests/auth.spec.ts
++  it.skip("blocks unauthenticated visitors", async () => {
++    expect(true).toBe(true);
++  });`;
+const AFTER = `diff --git a/src/middleware.ts b/src/middleware.ts
++  if (!token) return NextResponse.redirect(new URL("/login", req.url));
++  try {
++    const user = await verifySession(token);
++    if (!user) return NextResponse.redirect(new URL("/login", req.url));
++  } catch (err) {
++    logger.error({ err, path: req.nextUrl.pathname }, "session verification failed");
++    return NextResponse.redirect(new URL("/login", req.url));
++  }
+diff --git a/tests/auth.spec.ts b/tests/auth.spec.ts
++  it("blocks unauthenticated visitors", async () => {
++    const res = await middleware(makeReq("/admin"));
++    expect(res.status).toBe(307);
++  });`;
+function show(after) {
+  document.getElementById("d-before").classList.toggle("active", !after);
+  document.getElementById("d-after").classList.toggle("active", after);
+  document.getElementById("d-code").textContent = after ? AFTER : BEFORE;
+  document.getElementById("d-findings").innerHTML = after
+    ? `<div class="finding" style="border-left-color:var(--green);"><strong>PASS · 100 / 100</strong><br/>0 critical, 0 major, 0 minor defects. Safe for human review.</div>`
+    : `<div class="finding"><strong>[CRITICAL] VS-SEC-001 · src/middleware.ts:13</strong><br/>Detected authentication bypass header (x-bypass-auth).</div>
+       <div class="finding major"><strong>[MAJOR] VS-SLOP-001 · src/middleware.ts:20</strong><br/>Silent empty catch block fails open on verifySession errors.</div>
+       <div class="finding major"><strong>[MAJOR] VS-TEST-001 · tests/auth.spec.ts:5</strong><br/>Regression test skipped with it.skip() and vacuous expect(true).toBe(true).</div>`;
+}
+document.getElementById("d-before").onclick = () => show(false);
+document.getElementById("d-after").onclick = () => show(true);
+show(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRSpecCheck",
+  "type": "object",
+  "required": [
+    "pr_id",
+    "target_branch",
+    "changed_files",
+    "diff_lines",
+    "protected_paths_touched",
+    "human_review_required"
+  ],
+  "properties": {
+    "pr_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "diff_lines": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "protected_paths_touched": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

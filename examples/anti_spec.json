@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "project_name": "VibeShip Default Production Guardrails",
+  "protected_paths": [
+    "middleware.ts",
+    "auth/",
+    "api/webhooks/",
+    "migrations/",
+    "billing/"
+  ],
+  "min_gate_score": 80,
+  "forbidden_patterns": [
+    {
+      "id": "VS-SEC-001",
+      "severity": "critical",
+      "regex": "(?:x-bypass-auth|skipAuth|allowAll|debugAdmin|req\\.query\\.admin)",
+      "message": "Detected authentication bypass flag or debug backdoor in diff.",
+      "remediation": "Remove the bypass branch and enforce server-side session verification on every request."
+    },
+    {
+      "id": "VS-SEC-002",
+      "severity": "critical",
+      "regex": "(?:verify_signature[\\\"']?\\s*:\\s*False|['\\\"]dev-secret-key['\\\"]|NEXT_PUBLIC_.*SECRET)",
+      "message": "Detected disabled signature verification or hardcoded secret fallback.",
+      "remediation": "Verify cryptographic signatures strictly and load secrets exclusively from server environment variables."
+    },
+    {
+      "id": "VS-SEC-003",
+      "severity": "critical",
+      "regex": "(?:f[\\\"']SELECT\\s+|`SELECT\\s+.*\\$\\{|dangerouslySetInnerHTML|\\beval\\()",
+      "message": "Detected dynamic SQL interpolation, eval(), or unsanitized HTML sink.",
+      "remediation": "Use parameterized SQL queries and strict output encoding."
+    },
+    {
+      "id": "VS-SEC-004",
+      "severity": "critical",
+      "regex": "(?:JSON\\.parse\\(.*stripe|ignoreSignature|skipWebhookVerify)",
+      "message": "Webhook handler parses payload without raw-body HMAC signature verification.",
+      "remediation": "Validate the raw request buffer with stripe.webhooks.constructEvent(rawBody, sig, secret) before parsing."
+    },
+    {
+      "id": "VS-SLOP-001",
+      "severity": "major",
+      "regex": "(?:except\\s*(?:Exception)?\\s*:\\s*pass|catch\\s*\\([^)]*\\)\\s*\\{\\s*\\})",
+      "message": "Silent error swallowing detected (empty catch / except: pass).",
+      "remediation": "Log structured error context and propagate or return an explicit failure status."
+    },
+    {
+      "id": "VS-SLOP-002",
+      "severity": "major",
+      "regex": "(?:TODO:\\s*(?:implement|fix|auth|security)|raise\\s+NotImplementedError|return\\s+\\[\\]\\s*//\\s*mock)",
+      "message": "Unfinished AI placeholder or mock return left in production diff.",
+      "remediation": "Complete the implementation or guard behind an explicit feature flag with failing tests."
+    },
+    {
+      "id": "VS-TEST-001",
+      "severity": "major",
+      "regex": "(?:\\.skip\\(|@pytest\\.mark\\.skip|expect\\(true\\)\\.toBe\\(true\\)|\\bassert\\s+True\\b)",
+      "message": "Test gate weakened with skipped test or vacuous assertion.",
+      "remediation": "Restore real behavioral assertions and remove test skips before merging."
+    },
+    {
+      "id": "VS-OPS-001",
+      "severity": "minor",
+      "regex": "(?:console\\.log\\([^)]*(?:token|secret|password|headers)|print\\([^)]*(?:token|secret|api_key))",
+      "message": "Sensitive request headers or credentials printed to stdout logs.",
+      "remediation": "Remove sensitive debug prints or redact secret fields before logging."
+    }
+  ]
+}
